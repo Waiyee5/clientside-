@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare Plus Clinic – Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal: #0a6e6e;
+      --teal-light: #0d9e9e;
+      --teal-pale: #e0f4f4;
+      --gold: #c49a3c;
+      --dark: #0f1f1f;
+      --mid: #2e4a4a;
+      --light: #f5fcfc;
+      --white: #ffffff;
+      --shadow: 0 8px 32px rgba(10,110,110,0.13);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'DM Sans',sans-serif; background:var(--light); color:var(--dark); }
+
+    /* NAV */
+    nav {
+      background:var(--dark);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:0 40px; height:68px; position:sticky; top:0; z-index:100;
+      box-shadow:0 2px 16px rgba(0,0,0,0.3);
+    }
+    .logo { font-family:'Playfair Display',serif; color:var(--teal-light); font-size:1.6rem; font-weight:700; text-decoration:none; }
+    .logo span { color:var(--gold); }
+    nav ul { list-style:none; display:flex; gap:8px; }
+    nav ul li a {
+      color:#cde8e8; text-decoration:none; font-size:0.92rem; font-weight:500;
+      padding:8px 16px; border-radius:6px; transition:all 0.2s;
+    }
+    nav ul li a:hover, nav ul li a.active { background:var(--teal); color:var(--white); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--mid) 50%, #0a4040 100%);
+      min-height: 520px; display:flex; align-items:center; padding:60px 40px;
+      position:relative; overflow:hidden;
+    }
+    .hero::before {
+      content:''; position:absolute; top:-80px; right:-80px;
+      width:420px; height:420px; border-radius:50%;
+      background:radial-gradient(circle, rgba(13,158,158,0.18) 0%, transparent 70%);
+    }
+    .hero-content { max-width:600px; z-index:1; }
+    .hero-content h1 { font-family:'Playfair Display',serif; color:var(--white); font-size:3.2rem; line-height:1.15; margin-bottom:18px; }
+    .hero-content h1 span { color:var(--teal-light); }
+    .hero-content p { color:#a8d0d0; font-size:1.1rem; line-height:1.7; margin-bottom:30px; }
+    .btn { display:inline-block; padding:13px 30px; border-radius:8px; font-weight:600; font-size:1rem; text-decoration:none; transition:all 0.2s; cursor:pointer; }
+    .btn-primary { background:var(--teal-light); color:var(--white); margin-right:14px; }
+    .btn-primary:hover { background:var(--teal); transform:translateY(-2px); box-shadow:var(--shadow); }
+    .btn-outline { background:transparent; border:2px solid var(--gold); color:var(--gold); }
+    .btn-outline:hover { background:var(--gold); color:var(--white); }
+
+    /* QUICK LINKS BAR */
+    .quick-links {
+      background:var(--teal); padding:18px 40px;
+      display:flex; gap:24px; justify-content:center; flex-wrap:wrap;
+    }
+    .quick-links a {
+      color:var(--white); text-decoration:none; font-weight:500; font-size:0.95rem;
+      padding:6px 18px; border-radius:20px; border:1px solid rgba(255,255,255,0.3);
+      transition:all 0.2s;
+    }
+    .quick-links a:hover { background:rgba(255,255,255,0.2); }
+
+    /* MAIN CONTENT */
+    .container { max-width:1100px; margin:0 auto; padding:60px 40px; }
+    .section-title { font-family:'Playfair Display',serif; font-size:2rem; color:var(--teal); margin-bottom:10px; }
+    .section-sub { color:var(--mid); margin-bottom:36px; font-size:1rem; }
+
+    /* SERVICES GRID */
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:60px; }
+    .card {
+      background:var(--white); border-radius:14px; padding:28px 24px;
+      box-shadow:var(--shadow); transition:transform 0.2s;
+      border-top:4px solid var(--teal-light);
+    }
+    .card:hover { transform:translateY(-6px); }
+    .card-icon { font-size:2.2rem; margin-bottom:14px; }
+    .card h3 { font-family:'Playfair Display',serif; color:var(--teal); margin-bottom:10px; }
+    .card p { color:#4a6a6a; font-size:0.93rem; line-height:1.6; }
+    .card a { color:var(--teal-light); font-weight:600; text-decoration:none; font-size:0.9rem; display:inline-block; margin-top:10px; }
+    .card a:hover { text-decoration:underline; }
+
+    /* TWO COLUMN */
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:40px; margin-bottom:60px; align-items:start; }
+    .two-col img { width:100%; border-radius:14px; box-shadow:var(--shadow); }
+
+    /* LISTS SECTION */
+    .lists-section { background:var(--teal-pale); border-radius:18px; padding:36px; margin-bottom:60px; }
+    .lists-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; }
+    .list-box h4 { font-family:'Playfair Display',serif; color:var(--teal); margin-bottom:14px; font-size:1.2rem; }
+    ol li, ul li { margin-bottom:8px; color:var(--mid); line-height:1.6; }
+    ol { padding-left:22px; }
+    ul { padding-left:20px; }
+    .nested-list { margin-top:8px; }
+    .nested-list li { font-size:0.9rem; color:#4a6a6a; }
+
+    /* VIDEO / AUDIO */
+    .media-section { margin-bottom:60px; }
+    .media-grid { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:start; }
+    .media-box { background:var(--white); border-radius:14px; padding:24px; box-shadow:var(--shadow); }
+    .media-box h4 { font-family:'Playfair Display',serif; color:var(--teal); margin-bottom:14px; }
+    video, audio { width:100%; border-radius:8px; }
+
+    /* TABLE */
+    .table-section { margin-bottom:60px; }
+    .styled-table { width:100%; border-collapse:collapse; background:var(--white); border-radius:14px; overflow:hidden; box-shadow:var(--shadow); border:2px solid var(--teal); }
+    .styled-table th { background:var(--teal); color:var(--white); padding:14px 18px; text-align:left; font-size:0.95rem; border:1px solid rgba(255,255,255,0.2); }
+    .styled-table td { padding:13px 18px; border:1px solid #c0e0e0; color:var(--mid); font-size:0.93rem; }
+    .styled-table tr:last-child td { border-bottom:1px solid #c0e0e0; }
+    .styled-table tr:hover td { background:var(--teal-pale); }
+
+    /* IFRAME */
+    .map-frame { width:100%; height:340px; border:none; border-radius:14px; box-shadow:var(--shadow); margin-bottom:60px; }
+
+    /* FOOTER */
+    footer {
+      background:var(--dark); color:#8ababа; padding:40px 40px 24px;
+    }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:40px; margin-bottom:30px; }
+    .footer-brand .logo { font-size:1.4rem; }
+    .footer-brand p { margin-top:12px; font-size:0.9rem; line-height:1.7; color:#6a9a9a; }
+    footer h5 { color:var(--teal-light); margin-bottom:14px; font-size:0.95rem; letter-spacing:0.04em; text-transform:uppercase; }
+    footer ul { list-style:none; }
+    footer ul li { margin-bottom:9px; }
+    footer ul li a { color:#8ababa; text-decoration:none; font-size:0.9rem; transition:color 0.2s; }
+    footer ul li a:hover { color:var(--teal-light); }
+    .footer-bottom { border-top:1px solid #1e3a3a; padding-top:18px; text-align:center; font-size:0.85rem; color:#4a7a7a; }
+
+    /* LINK TYPES DEMO */
+    .link-types { background:var(--white); border-radius:14px; padding:28px; box-shadow:var(--shadow); margin-bottom:60px; }
+    .link-types h4 { font-family:'Playfair Display',serif; color:var(--teal); margin-bottom:18px; }
+    .link-row { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+    .link-types a { padding:8px 18px; border-radius:6px; font-size:0.9rem; font-weight:500; }
+    .l-external { background:var(--teal-pale); color:var(--teal); text-decoration:none; border:1px solid var(--teal-light); }
+    .l-anchor { background:#fff8e8; color:#8a6000; text-decoration:none; border:1px solid var(--gold); }
+    .l-download { background:#f0fff4; color:#1a7a40; text-decoration:none; border:1px solid #4caf7a; }
+    .l-email { background:#fdf0f8; color:#8a1a6a; text-decoration:none; border:1px solid #d87ab8; }
+    .l-tel { background:#f0f4ff; color:#2a3a8a; text-decoration:none; border:1px solid #7a8ad8; }
+    .l-inline { color:var(--teal-light); }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="index.html" class="logo">MediCare<span>+</span></a>
+  <ul>
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="doctors.html">Our Doctors</a></li>
+    <li><a href="appointment.html">Appointments</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Your Health, Our <span>Priority</span></h1>
+    <p>MediCare Plus Clinic delivers world-class healthcare with compassion, technology, and expertise. Trusted by thousands of patients across the region.</p>
+    <a href="appointment.html" class="btn btn-primary">Book Appointment</a>
+    <a href="services.html" class="btn btn-outline">Our Services</a>
+  </div>
+</section>
+
+<!-- QUICK LINKS BAR -->
+<div class="quick-links">
+  <a href="appointment.html">📅 Book Online</a>
+  <a href="services.html#emergency">🚨 Emergency Care</a>
+  <a href="doctors.html">👨‍⚕️ Find a Doctor</a>
+  <a href="contact.html#map">📍 Find Us</a>
+  <a href="tel:+254700000000">📞 Call Now</a>
+</div>
+
+<div class="container">
+
+  <!-- SERVICES -->
+  <h2 class="section-title">Our Core Services</h2>
+  <p class="section-sub">Comprehensive healthcare solutions tailored for every stage of life.</p>
+  <div class="services-grid">
+    <div class="card">
+      <div class="card-icon">❤️</div>
+      <h3>Cardiology</h3>
+      <p>Advanced cardiac diagnosis and treatment. ECG, echocardiography, and heart surgery consultations.</p>
+      <a href="services.html#cardiology">Learn more →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>Neurology</h3>
+      <p>Expert neurological care for migraines, epilepsy, stroke prevention, and cognitive health.</p>
+      <a href="services.html#neurology">Learn more →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🦴</div>
+      <h3>Orthopedics</h3>
+      <p>Complete bone and joint care, sports injuries, physiotherapy, and surgical interventions.</p>
+      <a href="services.html#orthopedics">Learn more →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">👁️</div>
+      <h3>Ophthalmology</h3>
+      <p>Comprehensive eye exams, LASIK consultations, cataract surgery, and vision correction.</p>
+      <a href="services.html#ophthalmology">Learn more →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🫁</div>
+      <h3>Pulmonology</h3>
+      <p>Lung health, asthma management, COPD care, and respiratory therapy programs.</p>
+      <a href="services.html#pulmonology">Learn more →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧬</div>
+      <h3>Laboratory</h3>
+      <p>State-of-the-art diagnostics. Blood tests, genetic screening, radiology, and pathology.</p>
+      <a href="services.html#lab">Learn more →</a>
+    </div>
+  </div>
+
+  <!-- TWO COLUMN: IMAGE + TEXT -->
+  <div class="two-col">
+    <div>
+      <h2 class="section-title">Why Choose MediCare Plus?</h2>
+      <p class="section-sub">Excellence in every interaction.</p>
+      <p style="color:var(--mid);line-height:1.8;margin-bottom:14px;">Since 2005, MediCare Plus has been a beacon of medical excellence. Our multi-disciplinary team of over 80 specialists works collaboratively to deliver integrated, patient-centered care.</p>
+      <p style="color:var(--mid);line-height:1.8;">We combine modern diagnostic technology with genuine human compassion — because healthcare should treat the whole person, not just the condition. <a href="doctors.html" class="l-inline">Meet our team →</a></p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=600&q=80" alt="Modern clinic interior with doctors consulting" />
+  </div>
+
+  <!-- LISTS DEMO -->
+  <div class="lists-section" id="lists">
+    <h2 class="section-title" style="margin-bottom:24px;">Health Resources</h2>
+    <div class="lists-grid">
+      <div class="list-box">
+        <h4>📋 Steps to Register</h4>
+        <ol>
+          <li>Visit our <a href="appointment.html" style="color:var(--teal);">appointment page</a></li>
+          <li>Choose your preferred doctor</li>
+          <li>Select an available time slot</li>
+          <li>Fill in your personal details</li>
+          <li>Confirm your appointment via email</li>
+          <li>Arrive 15 minutes early for check-in</li>
+        </ol>
+      </div>
+      <div class="list-box">
+        <h4>✅ What to Bring</h4>
+        <ul>
+          <li>National ID or passport</li>
+          <li>Insurance card (if applicable)</li>
+          <li>Previous medical records</li>
+          <li>List of current medications</li>
+          <li>Referral letter (if required)</li>
+        </ul>
+      </div>
+      <div class="list-box">
+        <h4>🗂️ Our Departments</h4>
+        <ul>
+          <li>Outpatient Services
+            <ul class="nested-list">
+              <li>General Practice</li>
+              <li>Specialist Consultations</li>
+              <li>Preventive Health Checks</li>
+            </ul>
+          </li>
+          <li>Inpatient Services
+            <ul class="nested-list">
+              <li>Private Wards</li>
+              <li>ICU &amp; HDU</li>
+              <li>Maternity Wing</li>
+            </ul>
+          </li>
+          <li>Diagnostic Services
+            <ul class="nested-list">
+              <li>Radiology &amp; Imaging</li>
+              <li>Laboratory &amp; Pathology</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="list-box">
+        <h4>📅 Annual Health Checklist</h4>
+        <ol>
+          <li>Full blood count &amp; metabolic panel
+            <ol class="nested-list" style="padding-left:18px;margin-top:6px;">
+              <li>Cholesterol levels</li>
+              <li>Blood glucose test</li>
+            </ol>
+          </li>
+          <li>Blood pressure screening</li>
+          <li>Eye and dental examination</li>
+          <li>Cancer screening (age-appropriate)</li>
+          <li>Vaccination review</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK LINKS -->
+  <div class="link-types">
+    <h4>🔗 Useful Links</h4>
+    <div class="link-row">
+      <a href="https://www.who.int" target="_blank" rel="noopener" class="l-external">🌐 WHO Health Portal</a>
+      <a href="#lists" class="l-anchor">⚓ Health Resources</a>
+      <a href="brochure.pdf" download class="l-download">⬇️ Download Brochure</a>
+      <a href="mailto:info@medicareplus.com" class="l-email">✉️ Email Us</a>
+      <a href="tel:+254700000000" class="l-tel">📞 Call Us</a>
+      <a href="services.html" class="l-external">🏥 Our Services</a>
+    </div>
+  </div>
+
+  <!-- VIDEO & AUDIO -->
+  <div class="media-section">
+    <h2 class="section-title">Health Education Media</h2>
+    <p class="section-sub">Watch and listen to our health guides.</p>
+    <div class="media-grid">
+      <div class="media-box">
+        <h4>🎬 Clinic Tour Video</h4>
+        <iframe width="560" height="315"
+src="Hospital Conceptual Design Animation_2.mp4"
+title="Hospital Overview"
+frameborder
+allowfullscreen>
+</iframe>
+        <p style="font-size:0.85rem;color:#6a9a9a;margin-top:10px;">Take a virtual tour of our clinic.</p>
+      </div>
+      <div class="media-box">
+        <h4>🎵 Wellness Podcast: Heart Health</h4>
+        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600&q=80" alt="Doctor podcast" style="width:100%;border-radius:8px;margin-bottom:14px;height:160px;object-fit:cover;" />
+    <audio controls>
+  <source src="Free Sound Of Hospital Machines Sound Effects Download.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+        <p style="font-size:0.85rem;color:#6a9a9a;margin-top:10px;">Episode 12:clinic machines beeping.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE: SCHEDULE -->
+  <div class="table-section">
+    <h2 class="section-title">Clinic Hours</h2>
+    <p class="section-sub">We're here when you need us most.</p>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>General OPD</th>
+          <th>Specialists</th>
+          <th>Emergency</th>
+          <th>Laboratory</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Monday – Friday</td><td>8:00 AM – 8:00 PM</td><td>9:00 AM – 5:00 PM</td><td>24 Hours</td><td>7:00 AM – 9:00 PM</td></tr>
+        <tr><td>Saturday</td><td>8:00 AM – 4:00 PM</td><td>9:00 AM – 1:00 PM</td><td>24 Hours</td><td>8:00 AM – 4:00 PM</td></tr>
+        <tr><td>Sunday</td><td>9:00 AM – 2:00 PM</td><td>By Appointment</td><td>24 Hours</td><td>9:00 AM – 2:00 PM</td></tr>
+        <tr><td>Public Holidays</td><td>9:00 AM – 1:00 PM</td><td>Closed</td><td>24 Hours</td><td>9:00 AM – 1:00 PM</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">MediCare<span>+</span></a>
+      <p>Delivering compassionate, world-class healthcare to families across Nairobi and beyond since 2005.</p>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="doctors.html">Our Doctors</a></li>
+        <li><a href="appointment.html">Appointments</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="tel:+254700000000">📞 +254 700 000 000</a></li>
+        <li><a href="/cdn-cgi/l/email-protection#5a33343c351a373f3e33393b283f2a362f2974393537">✉️ <span class="__cf_email__" data-cfemail="92fbfcf4fdd2fff7f6fbf1f3e0f7e2fee7e1bcf1fdff">[email&#160;protected]</span></a></li>
+        <li><a href="contact.html#map">📍 Nairobi, Kenya</a></li>
+        <li><a href="https://www.who.int" target="_blank">🌐 WHO Health News</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 MediCare Plus Clinic. All rights reserved. |
+    <a href="#" style="color:va

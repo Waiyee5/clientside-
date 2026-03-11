@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare Plus – Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal:#0a6e6e; --teal-light:#0d9e9e; --teal-pale:#e0f4f4;
+      --gold:#c49a3c; --dark:#0f1f1f; --mid:#2e4a4a; --light:#f5fcfc;
+      --white:#ffffff; --shadow:0 8px 32px rgba(10,110,110,0.13);
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--dark);}
+    nav{background:var(--dark);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,0.3);}
+    .logo{font-family:'Playfair Display',serif;color:var(--teal-light);font-size:1.6rem;font-weight:700;text-decoration:none;}
+    .logo span{color:var(--gold);}
+    nav ul{list-style:none;display:flex;gap:8px;}
+    nav ul li a{color:#cde8e8;text-decoration:none;font-size:0.92rem;font-weight:500;padding:8px 16px;border-radius:6px;transition:all 0.2s;}
+    nav ul li a:hover,nav ul li a.active{background:var(--teal);color:var(--white);}
+
+    .page-hero{background:linear-gradient(135deg,var(--teal) 0%,var(--mid) 100%);padding:60px 40px;text-align:center;}
+    .page-hero h1{font-family:'Playfair Display',serif;color:var(--white);font-size:2.8rem;margin-bottom:12px;}
+    .page-hero p{color:#b0e0e0;font-size:1.1rem;}
+
+    .container{max-width:1100px;margin:0 auto;padding:60px 40px;}
+    .section-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--teal);margin-bottom:10px;}
+
+    /* SERVICE PANELS */
+    .service-panel{display:grid;grid-template-columns:1fr 2fr;gap:32px;background:var(--white);border-radius:14px;padding:32px;box-shadow:var(--shadow);margin-bottom:32px;border-left:5px solid var(--teal-light);}
+    .service-panel img{width:100%;border-radius:10px;object-fit:cover;height:200px;}
+    .service-panel h3{font-family:'Playfair Display',serif;color:var(--teal);font-size:1.4rem;margin-bottom:10px;}
+    .service-panel p{color:var(--mid);line-height:1.7;margin-bottom:12px;}
+    .service-panel ul{padding-left:20px;color:#4a6a6a;}
+    .service-panel ul li{margin-bottom:6px;}
+    .tag{display:inline-block;background:var(--teal-pale);color:var(--teal);border-radius:20px;padding:4px 12px;font-size:0.82rem;margin-right:6px;margin-top:8px;font-weight:500;}
+
+    /* PRICING TABLE */
+    .pricing-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);margin-top:40px;border:2px solid var(--teal);}
+    .pricing-table th{background:var(--teal);color:var(--white);padding:14px 18px;text-align:left;border:1px solid rgba(255,255,255,0.2);}
+    .pricing-table td{padding:12px 18px;border:1px solid #c0e0e0;color:var(--mid);}
+    .pricing-table tr:nth-child(even) td{background:#f7fcfc;}
+    .badge{background:var(--teal-pale);color:var(--teal);border-radius:12px;padding:3px 10px;font-size:0.82rem;font-weight:600;}
+    .badge-gold{background:#fff8e8;color:#8a6000;}
+
+    /* FRAMES DEMO */
+    .frames-section{margin-top:50px;}
+    .frames-section iframe{width:100%;height:320px;border:3px solid var(--teal-light);border-radius:12px;display:block;margin-top:16px;}
+
+    footer{background:var(--dark);color:#8ababa;padding:30px 40px;text-align:center;font-size:0.88rem;}
+    footer a{color:var(--teal-light);text-decoration:none;}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">MediCare<span>+</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="doctors.html">Our Doctors</a></li>
+    <li><a href="appointment.html">Appointments</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <h1>Our Medical Services</h1>
+  <p>Comprehensive care across 15+ specialties, delivered by expert clinicians.</p>
+</div>
+
+<div class="container">
+
+  <h2 class="section-title" style="margin-bottom:28px;">Specialty Departments</h2>
+
+  <div id="cardiology" class="service-panel">
+    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80" alt="Cardiology department" />
+    <div>
+      <h3>❤️ Cardiology</h3>
+      <p>Our cardiac unit is equipped with the latest diagnostic tools to detect and treat heart disease at every stage. From routine screenings to complex interventional procedures, our cardiologists are with you every step.</p>
+      <ul>
+        <li>12-lead ECG &amp; 24hr Holter monitoring</li>
+        <li>Echocardiography &amp; stress testing</li>
+        <li>Coronary angiography &amp; stenting</li>
+        <li>Cardiac rehabilitation programmes</li>
+      </ul>
+      <span class="tag">Inpatient</span>
+      <span class="tag">Outpatient</span>
+      <span class="tag">Emergency</span>
+    </div>
+  </div>
+
+  <div id="neurology" class="service-panel">
+    <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400&q=80" alt="Neurology MRI" />
+    <div>
+      <h3>🧠 Neurology</h3>
+      <p>Our neurology department handles complex conditions of the brain and nervous system with precision diagnostics and personalized treatment plans.</p>
+      <ul>
+        <li>EEG &amp; EMG studies</li>
+        <li>MRI &amp; CT brain imaging</li>
+        <li>Epilepsy and seizure management</li>
+        <li>Stroke prevention &amp; rehabilitation</li>
+        <li>Parkinson's &amp; dementia care</li>
+      </ul>
+      <span class="tag">Specialist Only</span>
+      <span class="tag">Inpatient</span>
+    </div>
+  </div>
+
+  <div id="orthopedics" class="service-panel">
+    <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Orthopedics physiotherapy" />
+    <div>
+      <h3>🦴 Orthopedics &amp; Physiotherapy</h3>
+      <p>From acute sports injuries to joint replacements, our orthopedic team delivers surgical and non-surgical solutions to restore your mobility.</p>
+      <ul>
+        <li>Total hip &amp; knee replacement</li>
+        <li>Arthroscopic (keyhole) surgery</li>
+        <li>Sports injury management</li>
+        <li>Spinal surgery &amp; disc care</li>
+        <li>Post-operative physiotherapy</li>
+      </ul>
+      <span class="tag">Surgery</span>
+      <span class="tag">Physio</span>
+    </div>
+  </div>
+
+  <!-- SERVICES TABLE WITH ROWSPAN / COLSPAN -->
+  <h2 class="section-title" style="margin-top:50px;margin-bottom:16px;">Service Fee Guide</h2>
+  <p style="color:var(--mid);margin-bottom:10px;">Indicative pricing. Actual charges depend on complexity and insurance cover.</p>
+  <table class="pricing-table">
+    <thead>
+      <tr>
+        <th>Department</th>
+        <th>Service</th>
+        <th>Duration</th>
+        <th>Fee (KES)</th>
+        <th>Insurance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td rowspan="3"><strong>Cardiology</strong></td>
+        <td>Initial Consultation</td>
+        <td>45 min</td>
+        <td>3,500</td>
+        <td><span class="badge">Accepted</span></td>
+      </tr>
+      <tr>
+        <td>ECG</td>
+        <td>15 min</td>
+        <td>1,800</td>
+        <td><span class="badge">Accepted</span></td>
+      </tr>
+      <tr>
+        <td>Echocardiogram</td>
+        <td>60 min</td>
+        <td>12,000</td>
+        <td><span class="badge">Accepted</span></td>
+      </tr>
+      <tr>
+        <td rowspan="2"><strong>Neurology</strong></td>
+        <td>Consultation</td>
+        <td>60 min</td>
+        <td>4,500</td>
+        <td><span class="badge">Accepted</span></td>
+      </tr>
+      <tr>
+        <td>EEG</td>
+        <td>90 min</td>
+        <td>8,000</td>
+        <td><span class="badge">Accepted</span></td>
+      </tr>
+      <tr>
+        <td><strong>General OPD</strong></td>
+        <td colspan="2">Walk-in Consultation</td>
+        <td>1,200</td>
+        <td><span class="badge badge-gold">NHIF Only</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- IFRAME FRAME DEMO -->
+  <div class="frames-section" id="lab">
+    <h2 class="section-title">🔬 Lab Results Portal (Demo Frame)</h2>
+    <p style="color:var(--mid);margin-top:8px;">Patients can view results via our secure online portal. Below is a live embedded frame:</p>
+    <iframe
+      src="https://www.wikipedia.org/wiki/Medical_laboratory"
+      title="Medical Laboratory Information"
+      loading="lazy"
+    ></iframe>
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 MediCare Plus Clinic &nbsp;|&nbsp; <a href="index.html">Home</a> &nbsp;|&nbsp; <a href="contact.html">Contact</a> &nbsp;|&nbsp; <a href="/cdn-cgi/l/email-protection#731a1d151c331e16171a10120116031f06005d101c1e"><span class=

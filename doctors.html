@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare Plus – Our Doctors</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--teal:#0a6e6e;--teal-light:#0d9e9e;--teal-pale:#e0f4f4;--gold:#c49a3c;--dark:#0f1f1f;--mid:#2e4a4a;--light:#f5fcfc;--white:#ffffff;--shadow:0 8px 32px rgba(10,110,110,0.13);}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--dark);}
+    nav{background:var(--dark);display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;position:sticky;top:0;z-index:100;}
+    .logo{font-family:'Playfair Display',serif;color:var(--teal-light);font-size:1.6rem;font-weight:700;text-decoration:none;}
+    .logo span{color:var(--gold);}
+    nav ul{list-style:none;display:flex;gap:8px;}
+    nav ul li a{color:#cde8e8;text-decoration:none;font-size:0.92rem;font-weight:500;padding:8px 16px;border-radius:6px;transition:all 0.2s;}
+    nav ul li a:hover,nav ul li a.active{background:var(--teal);color:var(--white);}
+
+    .page-hero{background:linear-gradient(135deg,#0a4040 0%,var(--teal) 100%);padding:60px 40px;text-align:center;}
+    .page-hero h1{font-family:'Playfair Display',serif;color:var(--white);font-size:2.8rem;margin-bottom:12px;}
+    .page-hero p{color:#b0e0e0;}
+
+    .container{max-width:1100px;margin:0 auto;padding:60px 40px;}
+    .section-title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--teal);margin-bottom:28px;}
+
+    .doctors-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-bottom:50px;}
+    .doctor-card{background:var(--white);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform 0.2s;}
+    .doctor-card:hover{transform:translateY(-6px);}
+    .doctor-card img{width:100%;height:220px;object-fit:cover;}
+    .doctor-info{padding:22px;}
+    .doctor-info h3{font-family:'Playfair Display',serif;color:var(--teal);font-size:1.2rem;margin-bottom:4px;}
+    .doctor-info .specialty{color:var(--teal-light);font-size:0.88rem;font-weight:600;margin-bottom:10px;}
+    .doctor-info p{color:#4a6a6a;font-size:0.88rem;line-height:1.6;margin-bottom:12px;}
+    .doctor-links{display:flex;gap:10px;flex-wrap:wrap;}
+    .doctor-links a{font-size:0.82rem;padding:5px 12px;border-radius:20px;text-decoration:none;font-weight:500;}
+    .btn-book{background:var(--teal);color:var(--white);}
+    .btn-profile{background:var(--teal-pale);color:var(--teal);}
+
+    /* DOCTOR TABLE */
+    .schedule-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:50px;border:2px solid var(--teal);}
+    .schedule-table th{background:var(--mid);color:var(--white);padding:13px 16px;text-align:left;font-size:0.9rem;border:1px solid rgba(255,255,255,0.15);}
+    .schedule-table td{padding:12px 16px;border:1px solid #c0e0e0;color:var(--mid);font-size:0.9rem;}
+    .schedule-table tr:nth-child(even) td{background:#f7fcfc;}
+    .avail{color:#1a7a40;font-weight:600;}
+    .unavail{color:#9a3a3a;}
+
+    /* VIDEO SECTION */
+    .video-section{background:var(--white);border-radius:14px;padding:32px;box-shadow:var(--shadow);margin-bottom:50px;}
+    .video-section h3{font-family:'Playfair Display',serif;color:var(--teal);margin-bottom:16px;}
+    .video-section video{width:100%;border-radius:10px;max-height:380px;}
+
+    footer{background:var(--dark);color:#8ababa;padding:30px 40px;text-align:center;font-size:0.88rem;}
+    footer a{color:var(--teal-light);text-decoration:none;}
+  </style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo">MediCare<span>+</span></a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="doctors.html" class="active">Our Doctors</a></li>
+    <li><a href="appointment.html">Appointments</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <h1>Meet Our Specialists</h1>
+  <p>80+ experienced clinicians dedicated to your health and wellbeing.</p>
+</div>
+
+<div class="container">
+  <h2 class="section-title">Featured Physicians</h2>
+  <div class="doctors-grid">
+    <div class="doctor-card">
+      <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80&fit=crop&crop=faces" alt="Dr. Amina Ochieng" />
+      <div class="doctor-info">
+        <h3>Dr. Amina Ochieng</h3>
+        <div class="specialty">Chief Cardiologist</div>
+        <p>20+ years experience in interventional cardiology. Trained at Johns Hopkins University. Specialist in complex coronary procedures.</p>
+        <div class="doctor-links">
+          <a href="appointment.html" class="btn-book">Book Appointment</a>
+          <a href="/cdn-cgi/l/email-protection#76175819151e1f131811361b13121f15170413061a03055815191b" class="btn-profile">✉️ Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&q=80&fit=crop&crop=faces" alt="Dr. James Kariuki" />
+      <div class="doctor-info">
+        <h3>Dr. James Kariuki</h3>
+        <div class="specialty">Consultant Neurologist</div>
+        <p>Specialist in epilepsy, stroke rehabilitation, and movement disorders. Fellow of the Royal College of Physicians, London.</p>
+        <div class="doctor-links">
+          <a href="appointment.html" class="btn-book">Book Appointment</a>
+          <a href="tel:+254701000002" class="btn-profile">📞 Call</a>
+        </div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80&fit=crop&crop=faces" alt="Dr. Grace Muthoni" />
+      <div class="doctor-info">
+        <h3>Dr. Grace Muthoni</h3>
+        <div class="specialty">Orthopedic Surgeon</div>
+        <p>Expert in minimally invasive joint replacement and sports medicine. Pioneer of arthroscopic surgery techniques in East Africa.</p>
+        <div class="doctor-links">
+          <a href="appointment.html" class="btn-book">Book Appointment</a>
+          <a href="/cdn-cgi/l/email-protection#8ceba2e1f9f8e4e3e2e5cce1e9e8e5efedfee9fce0f9ffa2efe3e1" class="btn-profile">✉️ Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80&fit=crop&crop=faces" alt="Dr. Peter Waweru" />
+      <div class="doctor-info">
+        <h3>Dr. Peter Waweru</h3>
+        <div class="specialty">Ophthalmologist</div>
+        <p>LASIK and cataract surgery specialist. Over 5,000 successful vision-restoring procedures performed.</p>
+        <div class="doctor-links">
+          <a href="appointment.html" class="btn-book">Book Appointment</a>
+          <a href="tel:+254701000004" class="btn-profile">📞 Call</a>
+        </div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?w=400&q=80&fit=crop&crop=faces" alt="Dr. Fatuma Hassan" />
+      <div class="doctor-info">
+        <h3>Dr. Fatuma Hassan</h3>
+        <div class="specialty">Pediatric Specialist</div>
+        <p>Board-certified pediatrician with expertise in neonatal care, childhood development, and pediatric emergency medicine.</p>
+        <div class="doctor-links">
+          <a href="appointment.html" class="btn-book">Book Appointment</a>
+          <a href="/cdn-cgi/l/email-protection#0b6d25636a78786a654b666e6f62686a796e7b677e7825686466" class="btn-profile">✉️ Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&q=80&fit=crop&crop=faces" alt="Dr. Samuel Otieno" />
+      <div class="doctor-info">
+        <h3>Dr. Samuel Otieno</h3>
+        <div class="specialty">Pulmonologist</div>
+        <p>Specialist in respiratory diseases, sleep apnea, and lung cancer screening. Certified in bronchoscopic procedures.</p>
+        <div class="doctor-links">
+          <a href="appointment.html" class="btn-book">Book Appointment</a>
+          <a href="tel:+254701000006" class="btn-profile">📞 Call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVAILABILITY TABLE -->
+  <h2 class="section-title">Doctor Availability Schedule</h2>
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th>Doctor</th>
+        <th>Specialty</th>
+        <th>Monday</th>
+        <th>Wednesday</th>
+        <th>Friday</th>
+        <th>Saturday</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Dr. Amina Ochieng</td><td>Cardiology</td><td class="avail">✔ 9AM–3PM</td><td class="avail">✔ 9AM–1PM</td><td class="avail">✔ 10AM–3PM</td><td class="unavail">✘</td></tr>
+      <tr><td>Dr. James Kariuki</td><td>Neurology</td><td class="unavail">✘</td><td class="avail">✔ 10AM–4PM</td><td class="avail">✔ 9AM–1PM</td><td class="unavail">✘</td></tr>
+      <tr><td>Dr. Grace Muthoni</td><td>Orthopedics</td><td class="avail">✔ 8AM–12PM</td><td class="avail">✔ 2PM–6PM</td><td class="unavail">✘</td><td class="avail">✔ 9AM–12PM</td></tr>
+      <tr><td>Dr. Peter Waweru</td><td>Ophthalmology</td><td class="avail">✔ 10AM–5PM</td><td class="unavail">✘</td><td class="avail">✔ 10AM–5PM</td><td class="unavail">✘</td></tr>
+      <tr><td>Dr. Fatuma Hassan</td><td>Pediatrics</td><td class="avail">✔ 8AM–4PM</td><td class="avail">✔ 8AM–4PM</td><td class="avail">✔ 8AM–4PM</td><td class="avail">✔ 9AM–12PM</td></tr>
+      <tr><td>Dr. Samuel Otieno</td><td>Pulmonology</td><td class="unavail">✘</td><td class="avail">✔ 9AM–2PM</td><td class="avail">✔ 9AM–2PM</td><td class="unavail">✘</td></tr>
+    </tbody>
+  </table>
+
+ 
+  </div>
+
+</div>
+
+<footer>
+  <p>&copy; 2026 MediCare Pl
